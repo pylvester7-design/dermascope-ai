@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DERMASCOPE AI | Smart Skin Analysis</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root{
+    --dark:#17251f;
+    --green:#607b69;
+    --light:#e4ece5;
+    --cream:#f5f4ef;
+    --white:#ffffff;
+    --text:#24312b;
+    --muted:#75817a;
+    --line:#dfe3de;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:#fbfaf7;
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:82px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    background:rgba(251,250,247,.92);
+    backdrop-filter:blur(15px);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-icon{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:var(--dark);
+    color:white;
+    display:grid;
+    place-items:center;
+    font-family:"Playfair Display",serif;
+    font-style:italic;
+    font-size:21px;
+}
+
+.logo b{
+    display:block;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+.logo small{
+    display:block;
+    color:var(--green);
+    font-size:8px;
+    letter-spacing:2px;
+    margin-top:3px;
+}
+
+nav{
+    display:flex;
+    gap:30px;
+}
+
+nav a{
+    font-size:12px;
+    color:var(--muted);
+    transition:.2s;
+}
+
+nav a:hover{
+    color:var(--dark);
+}
+
+.nav-button{
+    border:1px solid var(--dark);
+    background:transparent;
+    color:var(--dark);
+    border-radius:30px;
+    padding:11px 18px;
+    cursor:pointer;
+    font-size:12px;
+    transition:.2s;
+}
+
+.nav-button:hover{
+    background:var(--dark);
+    color:white;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:calc(100vh - 82px);
+    padding:80px 8%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:5vw;
+    background:
+        radial-gradient(
+            circle at 80% 45%,
+            #e4ede5,
+            transparent 35%
+        );
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.badge{
+    display:inline-block;
+    border:1px solid #d5ddd6;
+    padding:9px 14px;
+    border-radius:30px;
+    color:var(--green);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-weight:500;
+    font-size:clamp(55px,6vw,90px);
+    line-height:.95;
+    letter-spacing:-3px;
+}
+
+.hero h1 span{
+    display:block;
+    color:var(--green);
+    font-style:italic;
+}
+
+.hero-description{
+    max-width:520px;
+    margin-top:30px;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:15px;
+}
+
+.hero-buttons{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-top:35px;
+}
+
+.primary-button{
+    border:0;
+    background:var(--dark);
+    color:white;
+    padding:16px 22px;
+    border-radius:40px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:12px;
+    transition:.25s;
+    box-shadow:0 15px 30px rgba(23,37,31,.15);
+}
+
+.primary-button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 20px 40px rgba(23,37,31,.22);
+}
+
+.secondary-button{
+    font-size:12px;
+    color:var(--muted);
+    border-bottom:1px solid #bbc4bd;
+    padding-bottom:5px;
+}
+
+.mini-stats{
+    display:flex;
+    gap:35px;
+    margin-top:55px;
+}
+
+.mini-stats div{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.mini-stats b{
+    color:var(--green);
+    font-size:11px;
+}
+
+.mini-stats span{
+    color:#8c9690;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+
+/* ================= HERO VISUAL ================= */
+
+.hero-visual{
+    min-height:570px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.glow{
+    position:absolute;
+    width:440px;
+    height:440px;
+    border-radius:50%;
+    background:#dce8de;
+}
+
+.scan-card{
+    position:relative;
+    z-index:2;
+    width:410px;
+    padding:24px;
+    border-radius:32px;
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(25px);
+    border:1px solid white;
+    box-shadow:0 40px 80px rgba(34,52,43,.16);
+}
+
+.scan-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:18px;
+}
+
+.scan-header small{
+    font-size:8px;
+    color:var(--green);
+    letter-spacing:1.5px;
+}
+
+.scan-header h3{
+    font-family:"Playfair Display",serif;
+    font-size:23px;
+    font-weight:500;
+    margin-top:4px;
+}
+
+.live{
+    font-size:8px;
+    color:#63806b;
+    background:#e2ece4;
+    padding:7px 10px;
+    border-radius:20px;
+}
+
+.face-area{
+    height:315px;
+    border-radius:23px;
+    background:linear-gradient(145deg,#dce7de,#c8d6cb);
+    position:relative;
+    overflow:hidden;
+    display:grid;
+    place-items:center;
+}
+
+.face{
+    width:135px;
+    height:185px;
+    border-radius:48% 48% 44% 44%;
+    background:linear-gradient(135deg,#e6c3b1,#ca9b86);
+    position:relative;
+    z-index:2;
+}
+
+.eye{
+    position:absolute;
+    top:72px;
+    width:8px;
+    height:5px;
+    background:#5c504a;
+    border-radius:50%;
+}
+
+.eye-left{
+    left:38px;
+}
+
+.eye-right{
+    right:38px;
+}
+
+.nose{
+    position:absolute;
+    width:2px;
+    height:30px;
+    top:80px;
+    left:50%;
+    background:rgba(80,55,45,.25);
+}
+
+.mouth{
+    position:absolute;
+    width:25px;
+    height:8px;
+    top:124px;
+    left:50%;
+    transform:translateX(-50%);
+    border-bottom:2px solid rgba(80,55,45,.4);
+    border-radius:50%;
+}
+
+.scan-frame{
+    position:absolute;
+    width:220px;
+    height:270px;
+    border:1px dashed rgba(255,255,255,.8);
+    border-radius:50%;
+    z-index:3;
+}
+
+.scan-line{
+    position:absolute;
+    width:80%;
+    height:1px;
+    background:white;
+    box-shadow:0 0 15px white;
+    z-index:4;
+    animation:scan 3s infinite ease-in-out;
+}
+
+@keyframes scan{
+    0%,100%{top:20%;}
+    50%{top:80%;}
+}
+
+.point{
+    position:absolute;
+    width:8px;
+    height:8px;
+    border:2px solid white;
+    border-radius:50%;
+    z-index:5;
+    box-shadow:0 0 12px white;
+}
+
+.point-a{
+    left:35%;
+    top:38%;
+}
+
+.point-b{
+    right:32%;
+    top:53%;
+}
+
+.point-c{
+    left:48%;
+    bottom:25%;
+}
+
+.results{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-top:15px;
+}
+
+.results div{
+    background:rgba(255,255,255,.8);
+    border-radius:13px;
+    padding:12px;
+}
+
+.results small{
+    display:block;
+    color:#8b958e;
+    font-size:7px;
+    margin-bottom:6px;
+}
+
+.results b{
+    font-size:10px;
+}
+
+.score{
+    position:absolute;
+    left:-20px;
+    bottom:35px;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:white;
+    padding:12px 17px;
+    border-radius:18px;
+    box-shadow:0 20px 45px rgba(30,45,37,.15);
+}
+
+.score-number{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    border:5px solid #d8e3da;
+    border-top-color:var(--green);
+    font-size:12px;
+    font-weight:700;
+}
+
+.score small,
+.score b,
+.score span{
+    display:block;
+}
+
+.score small{
+    font-size:7px;
+    color:#8c9690;
+}
+
+.score b{
+    font-size:11px;
+    margin-top:3px;
+}
+
+.score span{
+    font-size:8px;
+    color:var(--green);
+    margin-top:3px;
+}
+
+.floating-label{
+    position:absolute;
+    right:-10px;
+    top:110px;
+    z-index:5;
+    background:var(--dark);
+    color:white;
+    padding:11px 16px;
+    border-radius:30px;
+    font-size:9px;
+}
+
+
+/* ================= STRIP ================= */
+
+.brand-strip{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:23px 8%;
+    display:flex;
+    justify-content:space-between;
+    color:#8b958f;
+    font-size:8px;
+    letter-spacing:1.5px;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.section{
+    padding:130px 8%;
+}
+
+.section-heading{
+    max-width:650px;
+    margin-bottom:65px;
+}
+
+.section-heading.center{
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+}
+
+.section-heading small,
+.about-content>small,
+.cta>small{
+    color:var(--green);
+    font-weight:700;
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.section-heading h2,
+.about-content h2,
+.cta h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(45px,5vw,70px);
+    font-weight:500;
+    line-height:1;
+    margin-top:18px;
+}
+
+.section-heading h2 em,
+.about-content h2 em,
+.cta h2 em{
+    color:var(--green);
+}
+
+.section-heading p{
+    color:var(--muted);
+    line-height:1.8;
+    margin-top:22px;
+    font-size:14px;
+}
+
+
+/* ================= STEPS ================= */
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.step{
+    background:white;
+    border:1px solid #e8ebe7;
+    border-radius:25px;
+    padding:28px;
+    min-height:290px;
+    transition:.25s;
+}
+
+.step:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px rgba(30,45,37,.08);
+}
+
+.step>span{
+    font-size:9px;
+    color:var(--green);
+}
+
+.step .icon{
+    font-size:35px;
+    margin-top:45px;
+}
+
+.step h3{
+    font-family:"Playfair Display",serif;
+    font-size:24px;
+    font-weight:500;
+    margin-top:18px;
+}
+
+.step p{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+
+/* ================= FEATURES ================= */
+
+.features{
+    padding:130px 8%;
+    background:var(--cream);
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.feature{
+    min-height:280px;
+    background:white;
+    border-radius:25px;
+    padding:28px;
+    border:1px solid #e7e8e2;
+    transition:.25s;
+}
+
+.feature:hover{
+    transform:translateY(-5px);
+}
+
+.feature.dark{
+    background:var(--dark);
+    color:white;
+}
+
+.feature>span{
+    font-size:9px;
+    color:#8a9990;
+}
+
+.feature-icon{
+    font-size:40px;
+    color:var(--green);
+    margin-top:45px;
+}
+
+.feature h3{
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+    font-weight:500;
+    margin-top:15px;
+}
+
+.feature p{
+    max-width:270px;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+    margin-top:8px;
+}
+
+.feature.dark p{
+    color:#aebbb2;
+}
+
+
+/* ================= ABOUT ================= */
+
+.about{
+    padding:140px 10%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:10%;
+}
+
+.about-visual{
+    min-height:450px;
+    background:#e2eae3;
+    border-radius:35px;
+    display:grid;
+    place-items:center;
+}
+
+.about-circle{
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    background:var(--dark);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 30px 60px rgba(23,37,31,.2);
+}
+
+.about-circle strong{
+    font-family:"Playfair Display",serif;
+    font-size:100px;
+    font-style:italic;
+    font-weight:500;
+}
+
+.about-circle span{
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.about-circle small{
+    color:#91a998;
+    letter-spacing:3px;
+    margin-top:5px;
+}
+
+.about-content h2{
+    margin-bottom:25px;
+}
+
+.about-content p{
+    color:var(--muted);
+    line-height:1.8;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.outline-button{
+    margin-top:20px;
+    border:1px solid var(--dark);
+    background:transparent;
+    border-radius:30px;
+    padding:13px 19px;
+    cursor:pointer;
+}
+
+.outline-button:hover{
+    background:var(--dark);
+    color:white;
+}
+
+
+/* ================= CTA ================= */
+
+.cta{
+    min-height:600px;
+    padding:100px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.cta-glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:#e1eae2;
+    filter:blur(60px);
+    z-index:-1;
+}
+
+.cta h2{
+    font-size:clamp(55px,7vw,95px);
+}
+
+.cta p{
+    max-width:430px;
+    color:var(--muted);
+    line-height:1.7;
+    font-size:14px;
+    margin:25px 0 30px;
+}
+
+.cta>span{
+    margin-top:20px;
+    color:#929b95;
+    font-size:9px;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+    min-height:100px;
+    padding:25px 7%;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.footer-links{
+    display:flex;
+    gap:25px;
+}
+
+.footer-links a{
+    color:var(--muted);
+    font-size:10px;
+}
+
+footer p{
+    color:#929b95;
+    font-size:9px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:950px){
+
+    nav{
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero-content{
+        margin:auto;
+    }
+
+    .hero-description{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .mini-stats{
+        justify-content:center;
+    }
+
+    .steps{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+}
+
+
+@media(max-width:600px){
+
+    .navbar{
+        padding:0 20px;
+    }
+
+    .nav-button{
+        display:none;
+    }
+
+    .hero{
+        padding:60px 20px;
+    }
+
+    .hero h1{
+        font-size:50px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .hero-visual{
+        min-height:500px;
+    }
+
+    .scan-card{
+        width:90vw;
+    }
+
+    .score{
+        left:0;
+    }
+
+    .floating-label{
+        right:0;
+    }
+
+    .brand-strip{
+        flex-wrap:wrap;
+        gap:20px;
+        justify-content:center;
+    }
+
+    .section,
+    .features,
+    .about{
+        padding:90px 20px;
+    }
+
+    .steps,
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    footer{
+        flex-direction:column;
+        gap:20px;
+        text-align:center;
+    }
+
+    .footer-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+
+        <span class="logo-icon">D</span>
+
+        <span>
+            <b>DERMASCOPE</b>
+            <small>AI SKIN ANALYSIS</small>
+        </span>
+
+    </a>
+
+
+    <nav>
+
+        <a href="#home">Home</a>
+        <a href="#how">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <button class="nav-button" onclick="startAnalysis()">
+        Start Analysis →
+    </button>
+
+</header>
+
+
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ✦ AI-POWERED SKIN TECHNOLOGY
+        </div>
+
+
+        <h1>
+            Understand your skin.
+            <span>Understand yourself.</span>
+        </h1>
+
+
+        <p class="hero-description">
+            DERMASCOPE AI helps you explore visible skin
+            characteristics through a simple, modern,
+            AI-powered analysis experience.
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <button
+                class="primary-button"
+                onclick="startAnalysis()">
+
+                📷 Analyze My Skin →
+
+            </button>
+
+
+            <a href="#how" class="secondary-button">
+                Explore how it works ↓
+            </a>
+
+        </div>
+
+
+        <div class="mini-stats">
+
+            <div>
+                <b>01</b>
+                <span>Take a photo</span>
+            </div>
+
+            <div>
+                <b>02</b>
+                <span>AI analysis</span>
+            </div>
+
+            <div>
+                <b>03</b>
+                <span>Clear results</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="hero-visual">
+
+        <div class="glow"></div>
+
+
+        <div class="scan-card">
+
+            <div class="scan-header">
+
+                <div>
+                    <small>DERMASCOPE AI</small>
+                    <h3>Skin Scan</h3>
+                </div>
+
+                <span class="live">● READY</span>
+
+            </div>
+
+
+            <div class="face-area">
+
+                <div class="face">
+
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-right"></div>
+                    <div class="nose"></div>
+                    <div class="mouth"></div>
+
+                </div>
+
+                <div class="scan-frame"></div>
+                <div class="scan-line"></div>
+
+                <span class="point point-a"></span>
+                <span class="point point-b"></span>
+                <span class="point point-c"></span>
+
+            </div>
+
+
+            <div class="results">
+
+                <div>
+                    <small>SKIN TYPE</small>
+                    <b>Combination</b>
+                </div>
+
+                <div>
+                    <small>TEXTURE</small>
+                    <b>68%</b>
+                </div>
+
+                <div>
+                    <small>EVENNESS</small>
+                    <b>81%</b>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="score">
+
+            <div class="score-number">
+                84
+            </div>
+
+            <div>
+                <small>OVERALL SCORE</small>
+                <b>Skin Profile</b>
+                <span>Good condition</span>
+            </div>
+
+        </div>
+
+
+        <div class="floating-label">
+            ✦ AI Powered
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<div class="brand-strip">
+
+    <span>SMART SKINCARE</span>
+    <span>BEAUTY TECHNOLOGY</span>
+    <span>PERSONAL WELLNESS</span>
+    <span>AI ANALYSIS</span>
+
+</div>
+
+
+
+<section class="section" id="how">
+
+    <div class="section-heading">
+
+        <small>HOW IT WORKS</small>
+
+        <h2>
+            Skin analysis,
+            <em>simplified.</em>
+        </h2>
+
+        <p>
+            A simple experience designed to help you
+            understand your skin without complicated reports.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+        <div class="step">
+
+            <span>01</span>
+
+            <div class="icon">📷</div>
+
+            <h3>Take a Photo</h3>
+
+            <p>
+                Capture a clear photo of your face
+                or upload an existing image.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <span>02</span>
+
+            <div class="icon">✦</div>
+
+            <h3>AI Analysis</h3>
+
+            <p>
+                The system reviews visible
+                characteristics of your skin.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <span>03</span>
+
+            <div class="icon">◫</div>
+
+            <h3>View Results</h3>
+
+            <p>
+                See your information presented
+                through a simple visual profile.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <span>04</span>
+
+            <div class="icon">✓</div>
+
+            <h3>Build Your Routine</h3>
+
+            <p>
+                Use your results as a guide for
+                your personal skincare journey.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="features" id="features">
+
+    <div class="section-heading center">
+
+        <small>FEATURES</small>
+
+        <h2>
+            Everything in
+            <em>one place.</em>
+        </h2>
+
+        <p>
+            A modern interface built around simple,
+            understandable skin insights.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature dark">
+
+            <span>01</span>
+
+            <div class="feature-icon">◌</div>
+
+            <h3>Skin Profile</h3>
+
+            <p>
+                Explore an estimated profile of
+                visible skin characteristics.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <span>02</span>
+
+            <div class="feature-icon">◈</div>
+
+            <h3>Texture</h3>
+
+            <p>
+                Review visible texture and
+                overall appearance.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <span>03</span>
+
+            <div class="feature-icon">◎</div>
+
+            <h3>Evenness</h3>
+
+            <p>
+                Explore visible variations
+                in skin tone and evenness.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <span>04</span>
+
+            <div class="feature-icon">✦</div>
+
+            <h3>Smart Insights</h3>
+
+            <p>
+                Present complex information
+                in a simple visual format.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <span>05</span>
+
+            <div class="feature-icon">▣</div>
+
+            <h3>Mobile Ready</h3>
+
+            <p>
+                Designed for phones, tablets,
+                and desktop screens.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <span>06</span>
+
+            <div class="feature-icon">◇</div>
+
+            <h3>Privacy Focused</h3>
+
+            <p>
+                Designed with transparency
+                and responsible data handling.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="about" id="about">
+
+    <div class="about-visual">
+
+        <div class="about-circle">
+
+            <strong>D</strong>
+
+            <span>DERMASCOPE</span>
+
+            <small>AI</small>
+
+        </div>
+
+    </div>
+
+
+    <div class="about-content">
+
+        <small>ABOUT DERMASCOPE</small>
+
+        <h2>
+            Technology designed
+            around <em>you.</em>
+        </h2>
+
+        <p>
+            DERMASCOPE AI is a concept for a modern
+            digital skin-analysis experience.
+        </p>
+
+        <p>
+            Our goal is simple: make skin information
+            easier to understand through technology,
+            visual design, and accessible insights.
+        </p>
+
+
+        <button
+            class="outline-button"
+            onclick="learnMore()">
+
+            Learn More →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<section class="cta" id="contact">
+
+    <div class="cta-glow"></div>
+
+    <small>START YOUR JOURNEY</small>
+
+    <h2>
+        Meet your skin
+        <em>with clarity.</em>
+    </h2>
+
+    <p>
+        Start with a simple photo and discover
+        a clearer way to understand your skin.
+    </p>
+
+
+    <button
+        class="primary-button"
+        onclick="startAnalysis()">
+
+        📷 Start My Skin Analysis →
+
+    </button>
+
+
+    <span>
+        Cosmetic and educational purposes only.
+        Not a medical diagnosis.
+    </span>
+
+</section>
+
+
+
+<footer>
+
+    <div class="logo">
+
+        <span class="logo-icon">D</span>
+
+        <span>
+            <b>DERMASCOPE</b>
+            <small>AI SKIN ANALYSIS</small>
+        </span>
+
+    </div>
+
+
+    <div class="footer-links">
+
+        <a href="#home">Home</a>
+        <a href="#how">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+
+    </div>
+
+
+    <p>
+        © 2026 Dermascope AI
+    </p>
+
+</footer>
+
+
+
+<script>
+
+function startAnalysis(){
+
+    alert(
+        "DERMASCOPE AI\n\n" +
+        "Skin Analysis Demo\n\n" +
+        "Next, we will connect this button " +
+        "to the camera / photo upload feature."
+    );
+
+}
+
+
+function learnMore(){
+
+    alert(
+        "DERMASCOPE AI\n\n" +
+        "This is our prototype for an " +
+        "AI-powered skin analysis platform."
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>
